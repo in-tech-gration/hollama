@@ -14,6 +14,7 @@ const en = {
 	areYouSureYouWantToLeave: 'Are you sure you want to leave?\nThe completion in progress will stop',
 	assistant: 'Assistant',
 	attachImage: 'Attach image',
+	attachPDFDocument: 'Attach PDF document',
 	automatic: 'Auto',
 	automaticallyCheckForUpdates: 'Automatically check for updates',
 	availableModels: 'Available models',

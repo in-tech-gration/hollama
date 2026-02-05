@@ -71,6 +71,10 @@ type RootTranslation = {
 	 */
 	attachImage: string
 	/**
+	 * A​t​t​a​c​h​ ​P​D​F​ ​d​o​c​u​m​e​n​t
+	 */
+	attachPDFDocument: string
+	/**
 	 * A​u​t​o
 	 */
 	automatic: string
@@ -749,6 +753,10 @@ The completion in progress will stop
 	 * Attach image
 	 */
 	attachImage: () => LocalizedString
+	/**
+	 * Attach PDF document
+	 */
+	attachPDFDocument: () => LocalizedString
 	/**
 	 * Auto
 	 */

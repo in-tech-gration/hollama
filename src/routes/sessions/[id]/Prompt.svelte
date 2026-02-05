@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Brain, CircleStop, Image, LoaderCircle, UnfoldVertical } from 'lucide-svelte';
+	import { Brain, CircleStop, File, Image, LoaderCircle, UnfoldVertical } from 'lucide-svelte';
 	import MessageSquareText from 'lucide-svelte/icons/message-square-text';
 	import Settings_2 from 'lucide-svelte/icons/settings-2';
 	import Trash_2 from 'lucide-svelte/icons/trash-2';
@@ -31,6 +31,12 @@
 		id: string;
 		name: string;
 		dataUrl: string;
+	};
+
+	type DocumentAttachment = {
+		type: 'document';
+		id: string;
+		name: string;
 	};
 
 	type Attachment = KnowledgeAttachment | ImageAttachment;
@@ -229,6 +235,43 @@
 		];
 	}
 
+	function handleDocumentUploadClick() {
+		const input = document.createElement('input');
+		input.type = 'file';
+		input.accept = '.pdf';
+		input.multiple = true;
+		input.onchange = async (e) => {
+			const files = (e.target as HTMLInputElement).files;
+			if (!files || files.length === 0) return;
+
+			const allowedTypes = ['application/pdf'];
+			let unsupportedFiles = false;
+
+			const form = new FormData();
+			[...files].forEach((f) => {
+				if (!allowedTypes.includes(f.type)) {
+					return;
+				}
+				return form.append('files', f);
+			});
+
+			if (unsupportedFiles) {
+				toast.warning('Some files were ignored. Only PDF files are supported.');
+			}
+
+			const res = await fetch('/api/parse/pdf', {
+				method: 'POST',
+				body: form
+			});
+
+			const data = await res.json();
+			// console.log({ data });
+			
+			
+		};
+		input.click();
+	}
+
 	function submit() {
 		const knowledgeAttachments = attachments.filter(
 			(a): a is KnowledgeAttachment => a.type === 'knowledge'
@@ -385,6 +428,14 @@
 					title={$LL.attachImage()}
 				>
 					<Image class="base-icon" />
+				</Button>
+				<Button
+					variant="outline"
+					onclick={handleDocumentUploadClick}
+					data-testid="document-attachment"
+					title={$LL.attachPDFDocument()}
+				>
+					<File class="base-icon" />
 				</Button>
 			</div>
 
