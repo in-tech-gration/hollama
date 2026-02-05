@@ -399,6 +399,10 @@
 									allowClear={false}
 								/>
 							</div>
+						{:else if attachment.type === 'document'}
+							<p class="attachment__document">
+								<File class="base-icon inline" />  {attachment.name}
+							</p>
 						{:else if attachment.type === 'image'}
 							<AttachmentImage dataUrl={attachment.dataUrl} name={attachment.name} />
 						{/if}
@@ -585,5 +589,9 @@
 
 	.attachment__knowledge {
 		@apply w-full;
+	}
+
+	.attachment__document {
+		@apply mr-2 flex w-full items-center gap-x-2 overflow-hidden text-ellipsis whitespace-nowrap rounded-md border p-1;
 	}
 </style>
