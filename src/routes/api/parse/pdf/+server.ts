@@ -1,5 +1,8 @@
 import { PDFParse } from 'pdf-parse';
 
+export type DocumentPage = { text: string, num: number };
+export type Documents = Record<string, { pages: DocumentPage[] }>;
+
 export async function POST({ request }) {
 
 	const form = await request.formData();
@@ -9,7 +12,7 @@ export async function POST({ request }) {
 		return new Response('No files', { status: 400 });
 	}
 
-	const results: Record<string, { pages: { text: string, num: number }[] }> = {};
+	const results: Documents = {};
 
 	for (const entry of files) {
 

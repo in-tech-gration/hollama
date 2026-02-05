@@ -17,6 +17,7 @@
 	import type { Editor, Message, Session } from '$lib/sessions';
 	import { generateRandomId } from '$lib/utils';
 
+	import type { DocumentPage, Documents } from '../../api/parse/pdf/+server';
 	import AttachmentImage from './AttachmentImage.svelte';
 	import KnowledgeSelect from './KnowledgeSelect.svelte';
 
@@ -37,9 +38,10 @@
 		type: 'document';
 		id: string;
 		name: string;
+		pages: DocumentPage[];
 	};
 
-	type Attachment = KnowledgeAttachment | ImageAttachment;
+	type Attachment = KnowledgeAttachment | ImageAttachment | DocumentAttachment;
 
 	interface Props {
 		editor: Editor;
@@ -264,10 +266,15 @@
 				body: form
 			});
 
-			const data = await res.json();
-			// console.log({ data });
-			
-			
+			const response: { data: Documents } = await res.json();
+			Object.entries(response.data).forEach(([documentName, content]) => {
+				attachments.push({
+					type: 'document',
+					id: generateRandomId(),
+					name: documentName,
+					pages: content.pages
+				});
+			});
 		};
 		input.click();
 	}
